@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PataTok</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#000;color:#fff}
+header{padding:12px;text-align:center;font-size:22px;font-weight:bold}
+header span{color:#fe2c55}
+.video{background:#111;margin:10px;border-radius:12px;overflow:hidden}
+.video video{width:100%}
+.info{padding:10px}
+button{border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.like{background:#fff}
+.follow{background:#fe2c55;color:#fff}
+</style>
+</head>
+<body>
+
+<header>Pata<span>Tok</span></header>
+
+<div class="video">
+<video controls src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
+<div class="info">
+<b>@patanah</b> - Ma première vidéo ❤️<br><br>
+<button class="like" onclick="like(this)">❤️ <span>0</span></button>
+<button class="follow" id="followBtn" onclick="suivre()">+ Suivre</button>
+<p>Tu as <span id="nbAbonnes">1200</span> abonnés</p>
+</div>
+</div>
+
+<script>
+let jeSuisAbonne = false;
+let nb = 1200;
+function suivre(){
+  let btn = document.getElementById('followBtn');
+  if(!jeSuisAbonne){
+    jeSuisAbonne = true;
+    nb = nb + 1;
+    btn.innerText = "✅ Suivi";
+    btn.style.background = "#333";
+  } else {
+    jeSuisAbonne = false;
+    nb = nb - 1;
+    btn.innerText = "+ Suivre";
+    btn.style.background = "#fe2c55";
+  }
+  document.getElementById('nbAbonnes').innerText = nb;
+}
+function like(btn){
+  let s = btn.querySelector('span');
+  s.innerText = parseInt(s.innerText) + 1;
+}
+</script>
+
+</body>
+</html>
